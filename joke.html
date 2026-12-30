@@ -41,8 +41,8 @@
 
   <section id="get" hidden>
     <a class="button" id="open" hidden>Open in Laughlet</a>
-    <a class="button second" id="store" hidden>Get Laughlet on the App Store</a>
-    <p class="muted" id="soon">Laughlet is an iPhone app for people who love jokes. Coming soon to the App Store.</p>
+    <a class="button second" id="store" href="https://apps.apple.com/app/id6833364870">Get Laughlet on the App Store</a>
+    <p class="muted">Laughlet is an iPhone app for people who love jokes.</p>
   </section>
 
   <footer><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Report or get help</a><br>© 2026 Laughlet</footer>
@@ -55,23 +55,11 @@
 
   function say(text) { $("message").textContent = text; $("message").hidden = false; }
 
-  // The App Store link appears by itself once the app is live.
-  window.laughletStore = result => {
-    const app = result && result.results && result.results[0];
-    if (!app || !/^https:\/\/apps\.apple\.com\//.test(app.trackViewUrl)) return;
-    $("store").href = app.trackViewUrl;
-    $("store").hidden = false;
-    $("soon").hidden = true;
-  };
-
   $("minor").onclick = () => { $("age").hidden = true; say("This joke is only for adults."); };
 
   $("adult").onclick = async () => {
     $("age").hidden = true;
     $("get").hidden = false;
-    const lookup = document.createElement("script");
-    lookup.src = "https://itunes.apple.com/lookup?id=6833364870&callback=laughletStore";
-    document.head.append(lookup);
     if (!valid) { say("That joke isn't available any more."); return; }
     say("Loading the joke…");
     try {
